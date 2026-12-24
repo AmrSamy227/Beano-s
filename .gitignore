@@ -1,0 +1,23 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.DS_Store
+*.log
+Project_Atlas_Codex_Context_Mobile_Design_Skills (1)
+# Local temporary files
+.tmp/
+.tmp2/
+.cloud-attachments/
+.freebuff/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc

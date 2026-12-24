@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Gabarito', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Beano's palette. Orange from the official wordmark + Crimson from the brand menu PDF. */
+  --color-orange: #f36a22; /* brand orange: fills, graphics, text on espresso */
+  --color-orange-ink: #b23c05; /* orange that passes AA as text on cream */
+  --color-orange-deep: #c2450a; /* primary button fill behind cream text */
+  --color-crimson: #9e1b32; /* Beano's brand menu crimson */
+  --color-crimson-deep: #7a1225; /* deep crimson for shadows & hover */
+  --color-crimson-soft: #f5e2e5; /* soft blush tint for badges */
+  --color-flame: #fc4d03; /* the seal on the café walls */
+  --color-espresso: #24150f; /* ink, dark bands, headings */
+  --color-cocoa: #4b2c1d;
+  --color-cream: #fbf4ea; /* the main canvas */
+  --color-shell: #fffaf3; /* cards and fields */
+  --color-peach: #ffe1cd;
+  --color-butter: #ffc44d;
+  --color-cobalt: #27348b; /* small accent from the old "CAFÉ" badge */
+  --color-ink: #24150f;
+  --color-muted: #7c6559;
+  --color-line: #e4d3c3;
+  --color-line-strong: #c8b2a0;
+
+  --radius-tile: 14px;
+  --radius-card: 18px;
+  --radius-panel: 26px;
+
+  --shadow-hard: 5px 5px 0 0 #24150f;
+  --shadow-hard-sm: 3px 3px 0 0 #24150f;
+  --shadow-hard-orange: 4px 4px 0 0 #f36a22;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Two-tone focus ring: the orange halo shows on dark surfaces, the
+     espresso outline shows on light ones. */
+  :focus-visible {
+    outline: 2px solid var(--color-espresso);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-orange);
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-espresso);
+  }
+  img {
+    display: block;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 5vw, 72px);
+  }
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  /* Real product photos sit on white. Multiply lets the white drop into the
+     warm card while the cup and plate stay intact. */
+  .cutout {
+    mix-blend-mode: multiply;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Buttons: flat, outlined, with a hard print-style shadow that presses in. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border: 2px solid var(--color-espresso);
+    border-radius: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 0 var(--color-espresso);
+    transition:
+      transform 0.16s var(--ease-out),
+      box-shadow 0.16s var(--ease-out),
+      background-color 0.16s ease,
+      color 0.16s ease;
+  }
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--color-espresso);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--color-espresso);
+  }
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.65;
+  }
+  .btn-primary {
+    background: var(--color-orange);
+    color: var(--color-espresso);
+  }
+  .btn-primary:hover {
+    background: var(--color-butter);
+  }
+  .btn-dark {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    box-shadow: 4px 4px 0 0 var(--color-orange);
+  }
+  .btn-dark:hover {
+    background: var(--color-cocoa);
+    box-shadow: 2px 2px 0 0 var(--color-orange);
+  }
+  .btn-dark:active {
+    box-shadow: 0 0 0 0 var(--color-orange);
+  }
+  .btn-cream {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+  }
+  .btn-cream:hover {
+    background: #ffffff;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--color-espresso);
+  }
+  .btn-outline:hover {
+    background: var(--color-espresso);
+    color: var(--color-cream);
+  }
+  .btn-outline-light {
+    background: transparent;
+    color: var(--color-cream);
+    border-color: var(--color-cream);
+    box-shadow: 4px 4px 0 0 var(--color-orange);
+  }
+  .btn-outline-light:hover {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    box-shadow: 2px 2px 0 0 var(--color-orange);
+  }
+  .btn-outline-light:active {
+    box-shadow: 0 0 0 0 var(--color-orange);
+  }
+  .btn-sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 13px;
+  }
+  .btn-md {
+    padding: 0.65rem 1.25rem;
+    font-size: 14px;
+  }
+  .btn-lg {
+    min-height: 52px;
+    padding: 0.85rem 1.6rem;
+    font-size: 15px;
+  }
+
+  /* Quiet inline link with a thick underline. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-espresso);
+    text-decoration: underline;
+    text-decoration-color: var(--color-orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    transition: color 0.16s ease;
+  }
+  .text-link:hover {
+    color: var(--color-orange-ink);
+  }
+
+  /* Form controls: 48px tall, 2px border, labels always visible. */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid var(--color-line-strong);
+    border-radius: 12px;
+    background: var(--color-shell);
+    font-size: 15px;
+    color: var(--color-ink);
+    transition: border-color 0.16s ease;
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 0.85;
+  }
+  .field:hover {
+    border-color: var(--color-muted);
+  }
+  .field:focus {
+    border-color: var(--color-espresso);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-orange-deep);
+  }
+  textarea.field {
+    padding-block: 12px;
+  }
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
