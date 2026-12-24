@@ -21,3 +21,5 @@ Project_Atlas_Codex_Context_Mobile_Design_Skills (1)
 # Python cache
 __pycache__/
 *.pyc
+.vercel
+.env*
