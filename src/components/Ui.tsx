@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
-import { SITE, type Tag } from '../data'
+import { type Tag } from '../data'
 import { cx } from '../lib/hooks'
 
 // ---------------------------------------------------------------------------
@@ -134,7 +134,13 @@ export function PageIntro({ label, title, body, children }: { label: string; tit
 // ---------------------------------------------------------------------------
 // Closing call to action, shared by every page
 
-export function CtaBand() {
+export function CtaBand({
+  title = "find your beano's.",
+  body = 'Order delivery, or pull up a chair at any of our 20+ cafés across Egypt.',
+}: {
+  title?: string
+  body?: string
+}) {
   return (
     <section className="container-page pt-4 pb-24 md:py-14">
       <div className="relative isolate overflow-hidden rounded-[24px] border-2 border-espresso bg-orange px-5 py-7 text-center text-espresso shadow-hard sm:px-8 sm:py-10 md:rounded-panel md:px-12 md:py-14">
@@ -155,11 +161,11 @@ export function CtaBand() {
         </p>
 
         <h2 className="mx-auto mt-2 max-w-[16ch] font-display text-[clamp(2rem,8.5vw,3.6rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-espresso lowercase sm:max-w-none">
-          find your beano&apos;s.
+          {title}
         </h2>
 
         <p className="mx-auto mt-2.5 max-w-[34ch] text-[14px] leading-[1.5] text-espresso/90 sm:max-w-[46ch] sm:text-[16px]">
-          Order delivery, or pull up a chair at any of our 20+ cafés across Egypt.
+          {body}
         </p>
 
         {/* Mobile: full-width primary CTA + 2-column secondary grid | Desktop: centered inline row */}

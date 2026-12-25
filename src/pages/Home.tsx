@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 
@@ -11,12 +11,13 @@ import {
   bySlug,
   CATEGORIES,
   CATEGORIES_COPY,
-  countByCategory,
   EXPERIENCE,
   HERO,
   INTRO,
+  itemsInCategory,
   MARQUEE,
   placePhoto,
+  productPhoto,
   SIGNATURES,
   SIGNATURES_COPY,
   WAY,
@@ -309,7 +310,10 @@ const FEATURED_INDEX_IDS: CategoryId[] = [
 ]
 
 function CategoriesIndex() {
+  const [openCat, setOpenCat] = useState<CategoryId | null>(null)
+  const [hoveredCat, setHoveredCat] = useState<CategoryId | null>(null)
   const featuredCats = FEATURED_INDEX_IDS.map((id) => CATEGORIES.find((c) => c.id === id)!).filter(Boolean)
+
   return (
     <section className="container-page py-14 md:py-20">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -323,22 +327,154 @@ function CategoriesIndex() {
       </div>
 
       <ul className="mt-9 border-t-2 border-espresso">
-        {featuredCats.map((c, i) => (
-          <li key={c.id} className="border-b border-espresso/15">
-            <Link
-              to={`/menu?cat=${c.id}`}
-              className="group grid min-h-[72px] grid-cols-[2rem_1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-4 transition-colors hover:bg-espresso hover:text-cream sm:grid-cols-[3rem_1fr_1fr_auto] sm:gap-x-6 sm:px-4"
+        {featuredCats.map((c, i) => {
+          const isOpen = openCat === c.id
+          const isHovered = hoveredCat === c.id && !isOpen
+          const catItems = itemsInCategory(c.id)
+          const previewItem =
+            catItems.find((item) => item.tags?.includes('popular') || item.tags?.includes('new')) ?? catItems[0]
+          const shownItems = catItems.slice(0, 8)
+
+          return (
+            <li
+              key={c.id}
+              onMouseEnter={() => setHoveredCat(c.id)}
+              onMouseLeave={() => setHoveredCat((prev) => (prev === c.id ? null : prev))}
+              className="relative border-b border-espresso/15"
             >
-              <span className="font-display text-[15px] font-bold text-orange-ink tabular-nums group-hover:text-orange">{String(i + 1).padStart(2, '0')}</span>
-              <span className="font-display text-[clamp(1.3rem,1.05rem+1vw,1.9rem)] leading-none font-bold text-espresso lowercase group-hover:text-cream">{c.short}</span>
-              <span className="hidden text-[14px] leading-snug text-muted group-hover:text-cream/70 sm:block">{c.blurb}</span>
-              <span className="flex items-center gap-3 text-[13px] font-semibold whitespace-nowrap text-muted group-hover:text-cream/85">
-                {countByCategory(c.id)} items
-                <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
-              </span>
-            </Link>
-          </li>
-        ))}
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`craving-panel-${c.id}`}
+                onClick={() => setOpenCat((prev) => (prev === c.id ? null : c.id))}
+                className={cx(
+                  'group grid min-h-[72px] w-full grid-cols-[2rem_1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-4 text-left transition-colors sm:grid-cols-[3rem_1fr_1fr_auto] sm:gap-x-6 sm:px-4',
+                  isOpen ? 'bg-espresso text-cream' : 'hover:bg-espresso hover:text-cream',
+                )}
+              >
+                <span
+                  className={cx(
+                    'font-display text-[15px] font-bold tabular-nums',
+                    isOpen ? 'text-orange' : 'text-orange-ink group-hover:text-orange',
+                  )}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span
+                  className={cx(
+                    'font-display text-[clamp(1.3rem,1.05rem+1vw,1.9rem)] leading-none font-bold lowercase',
+                    isOpen ? 'text-cream' : 'text-espresso group-hover:text-cream',
+                  )}
+                >
+                  {c.short}
+                </span>
+                <span
+                  className={cx(
+                    'hidden text-[14px] leading-snug sm:block',
+                    isOpen ? 'text-cream/75' : 'text-muted group-hover:text-cream/70',
+                  )}
+                >
+                  {c.blurb}
+                </span>
+                <span
+                  className={cx(
+                    'flex items-center gap-2.5 text-[13px] font-semibold whitespace-nowrap',
+                    isOpen ? 'text-cream/90' : 'text-muted group-hover:text-cream/85',
+                  )}
+                >
+                  {catItems.length} items
+                  <ChevronDown
+                    className={cx('size-4 transition-transform duration-200', isOpen && 'rotate-180 text-orange')}
+                    aria-hidden
+                  />
+                </span>
+              </button>
+
+              {/* Desktop Hover Popup Window (shows 1 featured product, disappears on unhover) */}
+              {isHovered && previewItem && (
+                <div
+                  role="tooltip"
+                  className="pointer-events-none absolute right-14 bottom-[calc(100%-10px)] z-30 hidden w-[300px] overflow-hidden rounded-[18px] border-2 border-espresso bg-shell shadow-hard lg:block"
+                >
+                  <div className="flex items-center gap-3.5 p-3.5">
+                    <div className="size-20 shrink-0 overflow-hidden rounded-[12px] border border-espresso/10 bg-white p-1.5">
+                      <img
+                        src={productPhoto(previewItem.photo)}
+                        alt={previewItem.name}
+                        className="cutout size-full object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-block rounded-full bg-peach px-2 py-0.5 text-[9.5px] font-extrabold tracking-[0.08em] text-orange-ink uppercase">
+                        Featured in {c.short}
+                      </span>
+                      <p className="mt-1 truncate font-display text-[16px] leading-tight font-extrabold text-espresso">
+                        {previewItem.name}
+                      </p>
+                      <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{previewItem.description}</p>
+                      <p className="mt-1.5 font-display text-[14.5px] font-extrabold text-crimson tabular-nums">
+                        EGP {previewItem.price}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* FAQ-style Accordion Panel with small product cards */}
+              {isOpen && (
+                <div
+                  id={`craving-panel-${c.id}`}
+                  className="border-t border-espresso/15 bg-shell/75 px-3 py-5 sm:px-6 sm:py-6"
+                >
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                    {shownItems.map((item, idx) => (
+                      <Link
+                        key={item.slug}
+                        to={`/menu?cat=${c.id}`}
+                        className={cx(
+                          'group/card flex items-center gap-3 rounded-[14px] border-[1.5px] border-espresso/15 bg-white p-2.5 transition-all hover:-translate-y-0.5 hover:border-espresso',
+                          idx >= 4 && 'hidden sm:flex',
+                        )}
+                      >
+                        <div className="size-14 shrink-0 overflow-hidden rounded-[10px] bg-shell p-1">
+                          <img
+                            src={productPhoto(item.photo)}
+                            alt={item.name}
+                            loading="lazy"
+                            className="cutout size-full object-contain transition-transform duration-300 group-hover/card:scale-105"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-display text-[14.5px] leading-tight font-bold text-espresso">
+                            {item.name}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-[11.5px] text-muted">{item.description}</p>
+                          <p className="mt-1 font-display text-[13px] font-extrabold text-orange-ink tabular-nums">
+                            EGP {item.price}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-espresso/10 pt-3.5">
+                    <p className="text-[12.5px] font-medium text-muted">
+                      <span className="sm:hidden">Showing {Math.min(4, catItems.length)} of {catItems.length}</span>
+                      <span className="hidden sm:inline">Showing {shownItems.length} of {catItems.length} items in {c.short}</span>
+                    </p>
+                    <Link
+                      to={`/menu?cat=${c.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-4 py-2 text-[12.5px] font-bold text-cream transition-colors hover:bg-orange hover:text-espresso"
+                    >
+                      View all {catItems.length} items
+                      <ArrowUpRight className="size-3.5" aria-hidden />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
