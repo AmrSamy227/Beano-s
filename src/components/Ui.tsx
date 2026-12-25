@@ -134,31 +134,59 @@ export function PageIntro({ label, title, body, children }: { label: string; tit
 // ---------------------------------------------------------------------------
 // Closing call to action, shared by every page
 
-export function CtaBand({
-  title = "Find your Beano's.",
-  body = 'Order delivery, or pull up a chair at any of our 20+ cafés across Egypt.',
-}: {
-  title?: string
-  body?: string
-}) {
+export function CtaBand() {
   return (
-    <section className="container-page py-14 md:py-20">
-      <div className="relative overflow-hidden rounded-panel border-2 border-espresso bg-orange px-5 py-12 text-center text-espresso shadow-hard md:px-12 md:py-16">
-        <p className="label justify-center text-espresso/75">your everyday zone</p>
-        <h2 className="mx-auto mt-4 max-w-[900px] font-display text-[clamp(2.4rem,1.3rem+5.2vw,5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] lowercase">
-          {title}
+    <section className="container-page pt-4 pb-24 md:py-14">
+      <div className="relative isolate overflow-hidden rounded-[24px] border-2 border-espresso bg-orange px-5 py-7 text-center text-espresso shadow-hard sm:px-8 sm:py-10 md:rounded-panel md:px-12 md:py-14">
+        <img
+          src="/images/brand/cta-orange-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 -z-20 size-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-orange/65"
+          aria-hidden="true"
+        />
+
+        <p className="font-display text-[11px] font-extrabold tracking-[0.14em] text-espresso/85 uppercase sm:text-[12px]">
+          Your everyday zone
+        </p>
+
+        <h2 className="mx-auto mt-2 max-w-[16ch] font-display text-[clamp(2rem,8.5vw,3.6rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-espresso lowercase sm:max-w-none">
+          find your beano&apos;s.
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-[16px] leading-relaxed text-espresso">{body}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <ActionLink to="/locations" variant="cream" size="lg">
+
+        <p className="mx-auto mt-2.5 max-w-[34ch] text-[14px] leading-[1.5] text-espresso/90 sm:max-w-[46ch] sm:text-[16px]">
+          Order delivery, or pull up a chair at any of our 20+ cafés across Egypt.
+        </p>
+
+        {/* Mobile: full-width primary CTA + 2-column secondary grid | Desktop: centered inline row */}
+        <div className="mx-auto mt-5 grid max-w-[360px] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 md:mt-7">
+          <Link
+            to="/locations"
+            className="col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-espresso bg-cream px-6 font-display text-[14.5px] font-extrabold text-espresso shadow-[3px_3px_0_0_#23140E] transition-transform active:translate-x-[1px] active:translate-y-[1px] sm:col-auto sm:h-12"
+          >
             Find a café
-          </ActionLink>
-          <ActionLink to="/menu" variant="outline" size="lg">
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
+
+          <Link
+            to="/menu"
+            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border-2 border-espresso bg-orange px-4 font-display text-[13.5px] font-bold text-espresso shadow-[3px_3px_0_0_#23140E] transition-colors hover:bg-butter sm:h-12 sm:px-6 sm:text-[14.5px]"
+          >
             See the menu
-          </ActionLink>
-          <ActionLink href={SITE.talabat} variant="outline" size="lg">
+            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+          </Link>
+
+          <Link
+            to="/order"
+            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border-2 border-espresso bg-orange px-4 font-display text-[13.5px] font-bold text-espresso shadow-[3px_3px_0_0_#23140E] transition-colors hover:bg-butter sm:h-12 sm:px-6 sm:text-[14.5px]"
+          >
             Order delivery
-          </ActionLink>
+            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+          </Link>
         </div>
       </div>
     </section>

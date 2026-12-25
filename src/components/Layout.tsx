@@ -38,7 +38,10 @@ export function Navbar() {
 
   return (
     <header className={cx('pointer-events-none z-50 w-full', isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0')}>
-      <a href="#main" className="sr-only rounded-[10px] bg-orange px-4 py-2 text-espresso focus:not-sr-only focus:pointer-events-auto focus:absolute focus:top-3 focus:left-3 focus:z-50">
+      <a
+        href="#main"
+        className="sr-only rounded-[10px] bg-orange px-4 py-2 text-espresso focus:not-sr-only focus:pointer-events-auto focus:absolute focus:top-3 focus:left-3 focus:z-50"
+      >
         Skip to content
       </a>
 
@@ -126,16 +129,22 @@ function NewsletterForm() {
 
   if (state === 'done')
     return (
-      <p role="status" className="rounded-[12px] border-2 border-cream/25 bg-espresso px-4 py-3 text-[14px] leading-relaxed text-cream">
+      <p
+        role="status"
+        className="rounded-[12px] border border-cream/25 bg-[#2A080E]/80 px-3.5 py-2.5 text-[13px] leading-relaxed text-cream backdrop-blur-sm lg:px-4 lg:py-3 lg:text-[14px]"
+      >
         You are on the list. First look lands in your inbox.
       </p>
     )
   return (
-    <form onSubmit={submit} noValidate aria-busy={state === 'loading'} className="flex flex-col gap-2">
-      <label htmlFor="nl-email" className="text-[12px] font-semibold tracking-[0.08em] text-cream/70 uppercase">
+    <form onSubmit={submit} noValidate aria-busy={state === 'loading'} className="flex flex-col gap-1.5 lg:gap-2">
+      <label
+        htmlFor="nl-email"
+        className="sr-only text-[12px] font-semibold tracking-[0.08em] text-cream/75 uppercase lg:not-sr-only"
+      >
         Email address
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-row gap-2">
         <input
           id="nl-email"
           type="email"
@@ -145,14 +154,18 @@ function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'nl-err' : undefined}
-          className="h-12 min-w-0 flex-1 rounded-[12px] border-2 border-cream/25 bg-espresso/80 px-3 text-[14px] text-cream transition-colors placeholder:text-cream/50 hover:border-cream/50 focus:border-orange"
+          className="h-10 min-w-0 flex-1 rounded-[10px] border border-cream/25 bg-[#24070C]/75 px-3 text-[13px] text-cream backdrop-blur-sm transition-colors placeholder:text-cream/55 hover:border-cream/50 focus:border-orange focus:outline-none lg:h-12 lg:rounded-[12px] lg:px-3.5 lg:text-[14px]"
         />
-        <button type="submit" disabled={state === 'loading'} className="btn btn-primary btn-md shrink-0">
+        <button
+          type="submit"
+          disabled={state === 'loading'}
+          className="btn btn-primary h-10 shrink-0 px-4 text-[13px] lg:btn-md lg:h-12 lg:text-[14px]"
+        >
           {state === 'loading' ? 'Sending…' : 'Subscribe'}
         </button>
       </div>
       {error && (
-        <p id="nl-err" role="alert" className="text-[12.5px] font-medium text-butter">
+        <p id="nl-err" role="alert" className="text-[12px] font-medium text-butter">
           {error}
         </p>
       )}
@@ -161,39 +174,78 @@ function NewsletterForm() {
 }
 
 // ---------------------------------------------------------------------------
-// Brand Footer with Doodles, Bauhaus Watermark & Items
+// Immersive Burgundy Illustrated Footer (Single-screen fit on mobile)
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-espresso to-[#1b0b08] pb-24 text-cream lg:pb-0">
+    <footer className="relative isolate flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#26070D] pt-[76px] pb-[84px] text-cream lg:block lg:min-h-0 lg:pt-0 lg:pb-0">
       <h2 className="sr-only">Beano&apos;s Café footer</h2>
 
-      {/* Subtle brand doodles & Bauhaus watermark */}
-      <svg viewBox="0 0 120 120" fill="none" className="pointer-events-none absolute top-8 right-10 size-24 text-orange/15" aria-hidden="true">
-        <path d="M35 20c-4 6 4 11 0 17M52 16c-4 6 4 11 0 17M69 20c-4 6 4 11 0 17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M22 46h60v22c0 16-13 28-30 28S22 84 22 68V46Z" stroke="currentColor" strokeWidth="3" />
-        <path d="M82 52h10a8 8 0 0 1 0 16H82" stroke="currentColor" strokeWidth="3" />
-      </svg>
+      {/* Responsive Illustrated Café Backgrounds */}
+      <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+        <img
+          src="/images/footer/footer-bg-mobile.jpg"
+          alt=""
+          loading="lazy"
+          className="size-full object-cover object-top lg:hidden"
+        />
+        <img
+          src="/images/footer/footer-bg-desktop.jpg"
+          alt=""
+          loading="lazy"
+          className="hidden size-full object-cover object-top lg:block"
+        />
+      </div>
 
-      <img
-        src="/images/brand/bauhaus-cup.png"
-        alt=""
+      {/* Burgundy Readability Gradient Scrim */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#2A080E]/65 via-[#26070D]/82 via-55% to-[#22060B] lg:from-[#2A080E]/20 lg:via-[#26070D]/75 lg:via-58% lg:to-[#22060B]"
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -bottom-10 w-64 opacity-[0.06] select-none"
       />
 
-      <div className="container-page relative z-10 grid gap-10 pt-14 pb-12 md:grid-cols-2 lg:grid-cols-[1.25fr_0.7fr_0.95fr_1.3fr] lg:gap-12">
-        <div>
-          <Logo tone="cream" className="h-8" />
-          <p className="mt-5 max-w-[300px] text-[15px] leading-relaxed text-cream/75">{FOOTER.blurb}</p>
-          <p className="mt-5 font-display text-[22px] leading-tight font-bold text-orange">The place that grows with you.</p>
-          <div className="mt-6 flex items-center gap-3">
+      {/* Main Content Grid (2 columns for links on mobile, 4 columns on desktop) */}
+      <div className="container-page relative z-10 grid grid-cols-2 gap-x-4 gap-y-4 pt-3 pb-4 lg:grid-cols-[1.25fr_0.7fr_0.95fr_1.3fr] lg:gap-12 lg:pt-56 lg:pb-12 xl:pt-64">
+        {/* Brand Column: Logo + Socials inline on mobile */}
+        <div className="col-span-2 lg:col-span-1">
+          <div className="flex items-center justify-between lg:block">
+            <Logo tone="cream" className="h-6 drop-shadow-sm lg:h-8" />
+            <div className="flex items-center gap-2 lg:hidden">
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Beano's on Instagram"
+                className="grid size-9 place-items-center rounded-[10px] border border-cream/30 bg-[#26070D]/45 text-cream"
+              >
+                <InstagramIcon className="size-4" />
+              </a>
+              <a
+                href={SITE.facebook}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Beano's on Facebook"
+                className="grid size-9 place-items-center rounded-[10px] border border-cream/30 bg-[#26070D]/45 text-cream"
+              >
+                <FacebookIcon className="size-4" />
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-2 max-w-[320px] text-[13px] leading-snug text-cream/85 lg:mt-5 lg:text-[15px] lg:leading-relaxed">
+            {FOOTER.blurb}
+          </p>
+          <p className="mt-1.5 font-display text-[15.5px] leading-tight font-bold text-orange lg:mt-5 lg:text-[22px]">
+            The place that grows with you.
+          </p>
+
+          {/* Desktop-only social buttons */}
+          <div className="mt-6 hidden items-center gap-3 lg:flex">
             <a
               href={SITE.instagram}
               target="_blank"
               rel="noreferrer"
               aria-label="Beano's on Instagram"
-              className="grid size-11 place-items-center rounded-[12px] border-[1.5px] border-cream/25 text-cream transition-colors hover:border-cream hover:bg-cream hover:text-espresso"
+              className="grid size-11 place-items-center rounded-[12px] border-[1.5px] border-cream/30 bg-[#26070D]/45 text-cream backdrop-blur-xs transition-colors hover:border-cream hover:bg-cream hover:text-espresso"
             >
               <InstagramIcon className="size-5" />
             </a>
@@ -202,21 +254,25 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Beano's on Facebook"
-              className="grid size-11 place-items-center rounded-[12px] border-[1.5px] border-cream/25 text-cream transition-colors hover:border-cream hover:bg-cream hover:text-espresso"
+              className="grid size-11 place-items-center rounded-[12px] border-[1.5px] border-cream/30 bg-[#26070D]/45 text-cream backdrop-blur-xs transition-colors hover:border-cream hover:bg-cream hover:text-espresso"
             >
               <FacebookIcon className="size-5" />
             </a>
           </div>
         </div>
 
-        <nav aria-labelledby="footer-explore">
-          <h3 id="footer-explore" className="label text-orange">
+        {/* Mobile Left Column: Explore */}
+        <nav aria-labelledby="footer-explore" className="col-span-1">
+          <h3 id="footer-explore" className="label text-[11px] text-orange lg:text-[12px]">
             Explore
           </h3>
-          <ul className="mt-3 flex flex-col">
+          <ul className="mt-1.5 flex flex-col lg:mt-3">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="inline-flex min-h-11 items-center text-[15px] text-cream/75 transition-colors hover:text-cream hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-4">
+                <Link
+                  to={n.to}
+                  className="inline-flex py-1 text-[13px] text-cream/85 transition-colors hover:text-cream hover:underline hover:decoration-orange hover:decoration-2 hover:underline-offset-4 lg:min-h-11 lg:items-center lg:py-0 lg:text-[15px]"
+                >
                   {n.label}
                 </Link>
               </li>
@@ -224,47 +280,73 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
-          <h3 className="label text-orange">Order &amp; follow</h3>
-          <ul className="mt-3 flex flex-col">
+        {/* Mobile Right Column: Order & Follow */}
+        <div className="col-span-1">
+          <h3 className="label text-[11px] text-orange lg:text-[12px]">Order &amp; follow</h3>
+          <ul className="mt-1.5 flex flex-col lg:mt-3">
             {[...FOOTER.orderLinks, ...FOOTER.socialLinks].map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex min-h-11 items-center gap-1.5 text-[15px] text-cream/75 transition-colors hover:text-cream"
+                  className="group inline-flex items-center gap-1 py-1 text-[12.5px] whitespace-nowrap text-cream/85 transition-colors hover:text-cream lg:min-h-11 lg:gap-1.5 lg:py-0 lg:text-[15px]"
                 >
-                  {l.label}
-                  <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  <span className="truncate">{l.label}</span>
+                  <ArrowUpRight
+                    className="size-3 shrink-0 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 lg:size-3.5"
+                    aria-hidden
+                  />
                 </a>
               </li>
             ))}
           </ul>
         </div>
 
-        <div>
-          <h3 className="label text-orange">{FOOTER.newsletter.title}</h3>
-          <p className="mt-3 mb-4 text-[14px] leading-relaxed text-cream/75">{FOOTER.newsletter.body}</p>
+        {/* Newsletter Column */}
+        <div className="col-span-2 lg:col-span-1">
+          <h3 className="label text-[11px] text-orange lg:text-[12px]">{FOOTER.newsletter.title}</h3>
+          <p className="mt-1 mb-2.5 text-[12.5px] leading-snug text-cream/85 lg:mt-3 lg:mb-4 lg:text-[14px] lg:leading-relaxed">
+            {FOOTER.newsletter.body}
+          </p>
           <NewsletterForm />
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="container-page relative z-10 flex flex-col gap-3 border-t-[1.5px] border-cream/15 py-6 text-[12.5px] text-cream/60 md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} Beano&apos;s Café. All rights reserved.</p>
-        <p className="max-w-[560px]">{SITE.menuNote}</p>
-        <a href="#main" className="inline-flex min-h-11 items-center font-semibold text-cream/85 underline decoration-orange decoration-2 underline-offset-4 hover:text-cream">
-          Back to top
-        </a>
-      </div>
+      {/* Bottom Legal Bar + Compact Wordmark */}
+      <div className="relative z-10">
+        <div className="container-page flex flex-col gap-1.5 border-t border-cream/20 py-3 text-[11px] text-cream/70 md:flex-row md:items-center md:justify-between lg:gap-3 lg:py-6 lg:text-[12.5px]">
+          <div className="flex items-center justify-between md:contents">
+            <p>© {new Date().getFullYear()} Beano&apos;s Café. All rights reserved.</p>
+            <a
+              href="#main"
+              className="inline-flex items-center font-semibold text-cream/90 underline decoration-orange decoration-2 underline-offset-4 hover:text-cream md:order-3 lg:min-h-10"
+            >
+              Back to top
+            </a>
+          </div>
+          <p className="max-w-[560px] text-[10.5px] leading-tight text-cream/55 md:order-2 lg:text-[12.5px] lg:text-cream/70">
+            {SITE.menuNote}
+          </p>
+        </div>
 
-      {/* Oversized Brand Wordmark + Brand Item Stamp */}
-      <div className="container-page relative z-10 flex flex-wrap items-end justify-between gap-6 pb-8" aria-hidden>
-        <img src="/images/beanos/logo-cream.png" alt="" className="w-full max-w-[460px] select-none" draggable={false} loading="lazy" />
-        <div className="hidden items-center gap-3 rounded-full border border-cream/15 bg-cream/5 px-4 py-2 text-[12px] font-semibold text-cream/80 sm:flex">
-          <span className="inline-block size-2 rounded-full bg-orange" />
-          100% Arabica · Baked Fresh Daily · 22 Cafés Across Egypt
+        {/* Oversized Brand Wordmark + Brand Stamp */}
+        <div
+          className="container-page flex items-center justify-between gap-3 pb-3 lg:items-end lg:gap-5 lg:pb-8"
+          aria-hidden
+        >
+          <img
+            src="/images/beanos/logo-cream.png"
+            alt=""
+            className="w-[130px] select-none sm:w-[220px] lg:w-full lg:max-w-[460px]"
+            draggable={false}
+            loading="lazy"
+          />
+          <div className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-[#26070D]/60 px-3 py-1.5 text-[10px] font-semibold text-cream/85 backdrop-blur-xs sm:text-[12px] lg:gap-2.5 lg:px-4 lg:py-2">
+            <span className="inline-block size-1.5 shrink-0 rounded-full bg-orange lg:size-2" />
+            <span className="lg:hidden">100% Arabica · 22 Cafés</span>
+            <span className="hidden lg:inline">100% Arabica · Baked Fresh Daily · 22 Cafés Across Egypt</span>
+          </div>
         </div>
       </div>
 
